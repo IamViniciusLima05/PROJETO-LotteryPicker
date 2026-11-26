@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LotteryPicker | Gerador de jogos de loteria</title>
+  <meta name="description" content="Gere combinações aleatórias para Mega-Sena, Lotofácil e Quina, salve seus jogos e confira os acertos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="marca">Lottery<b>Picker</b></h1>
+    <div class="loterias" id="loterias" role="tablist" aria-label="Loteria"></div>
+  </header>
+
+  <main class="layout">
+    <section class="painel gerador">
+      <h2>Gerar jogos</h2>
+      <div class="g2">
+        <label>Números por jogo<select id="qtd-nums"></select></label>
+        <label>Quantidade de jogos<input type="number" id="qtd-jogos" min="1" max="50" value="3"></label>
+      </div>
+      <details class="avancado">
+        <summary>Fixar ou excluir números</summary>
+        <p class="nota">Toque uma vez para <b class="fix">fixar</b> (entra em todos os jogos) e de novo para <b class="exc">excluir</b>.</p>
+        <div class="volante" id="volante" aria-label="Volante"></div>
+        <button class="link" id="limpar-volante">Limpar escolhas</button>
+      </details>
+      <label class="check"><input type="checkbox" id="equilibrar" checked> Equilibrar pares e ímpares</label>
+      <button class="btn grande" id="gerar">🎲 Gerar jogos</button>
+      <ul class="jogos" id="jogos"></ul>
+    </section>
+
+    <aside class="painel salvos">
+      <div class="salvos__topo"><h2>Meus jogos <span class="num" id="n-salvos">0</span></h2><button class="link" id="limpar-salvos">Apagar todos</button></div>
+      <div class="conferir">
+        <label>Resultado do sorteio <small>(números separados por espaço)</small><input id="resultado" placeholder="Ex.: 05 12 23 34 45 56" inputmode="numeric"></label>
+      </div>
+      <ul class="jogos" id="salvos"></ul>
+      <p class="aviso">Os números são gerados ao acaso. Nenhum método aumenta a chance de ganhar — jogue com responsabilidade.</p>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
